@@ -41,5 +41,9 @@ public class Cartas{
                 &&  "ST".equals(codigoCarta)
                 &&  "Super Trunfo".equals(funcao);
     }
-}
 
+    @Override
+    public String toString() {
+        return "\nCampeao: " + nomeCampeao + "\n" + "Codigo: " + codigoCarta + "\n" + "Funcao: " + funcao + "\n" + atributos;
+    }
+}

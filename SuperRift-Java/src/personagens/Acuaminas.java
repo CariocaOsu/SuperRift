@@ -6,7 +6,7 @@ public class Acuaminas extends Personagem {
     }
 
     @Override
-    public void poderPersonagem() {
-        System.out.println("Uma vez por partida, pode olhar o monte de outro jogador que escolher antes de todos compararem as suas cartas.");
+    public String poderPersonagem() {
+        return "Uma vez por partida, pode olhar o monte de outro jogador que escolher antes de todos compararem as suas cartas.";
     }
 }

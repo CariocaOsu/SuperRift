@@ -11,5 +11,5 @@ public abstract class Personagem {
         return nome;
     }
 
-    public abstract void poderPersonagem();
+    public abstract String poderPersonagem();
 }

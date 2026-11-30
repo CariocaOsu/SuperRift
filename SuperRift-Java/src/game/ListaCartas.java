@@ -51,6 +51,7 @@ public class ListaCartas {
         Atributos atributosNami = new Atributos(18, 56, 76, 46, 82);
         Atributos atributosLulu = new Atributos(20, 58, 74, 48, 80);
         Atributos atributosSoraka = new Atributos(15, 54, 80, 44, 85);
+        Atributos atributosMorgana = new Atributos(22, 60, 78, 50, 78);
         Atributos atributosRakan = new Atributos(24, 50, 82, 52, 76);
 
         // SUPER TRUNFO
@@ -97,6 +98,7 @@ public class ListaCartas {
             campeoes.add( new Cartas("Nami", "6A", "Suporte", atributosNami));
             campeoes.add( new Cartas("Lulu", "6B", "Suporte", atributosLulu));
             campeoes.add( new Cartas("Soraka", "6C", "Suporte", atributosSoraka));
+            campeoes.add( new Cartas ("Morgana", "6D", "Suporte", atributosMorgana));
             campeoes.add ( new Cartas("Rakan", "6F", "Suporte", atributosRakan));
 
             // SUPER TRUNFO (VENCE TODAS, MENOS OS "As")

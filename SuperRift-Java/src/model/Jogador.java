@@ -1,18 +1,23 @@
 package model;
 
 import personagens.Personagem;
+import java.util.ArrayList;
+import java.util.List;
+
 
 public class Jogador {
-    private String nomeJogadores;
+    private List<Cartas> monte;
+    private String nomeJogador;
     private Personagem personagem;
 
     public Jogador(String nomeJogadores, Personagem personagem) {
-        this.nomeJogadores = nomeJogadores;
+        this.nomeJogador = nomeJogadores;
         this.personagem = personagem;
+        this.monte = new ArrayList<>();
     }
 
-    public String getNomeJogadores() {
-        return nomeJogadores;
+    public String getNomeJogador() {
+        return nomeJogador ;
     }
 
     public Personagem getPersonagem() {
@@ -25,5 +30,13 @@ public class Jogador {
         } else {
             System.out.println("Personagem: " + personagem.getNomePersonagem());
         }
+    }
+
+    public int getQuantidadeCartas(){
+        return this.monte.size();
+    }
+
+    public void adicionarCartaAoMonte(Cartas carta) {
+        this.monte.add(carta);
     }
 }
