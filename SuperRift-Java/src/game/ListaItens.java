@@ -6,9 +6,9 @@ import model.Item;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ListaItems {
+public class ListaItens {
 
-    public List<Item> criarItens() {
+    public static List<Item> criarItens() { // static para poder ser chamado em Jogo sem instanciar a Classe.
         List<Item> itens = new ArrayList<>();
 
         // Itens de Dano Físico

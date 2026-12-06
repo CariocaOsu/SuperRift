@@ -12,4 +12,8 @@ public abstract class Personagem {
     }
 
     public abstract String poderPersonagem();
+
+    private boolean poderUsado = false;
+
+    public abstract void usarPoder();
 }

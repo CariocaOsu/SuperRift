@@ -16,6 +16,8 @@ public class Main {
         Scanner kb = new Scanner(System.in);
 
         Jogo msg = new Jogo();
+        Jogo jogo = new Jogo();
+
 
         int opc = -1;
 
@@ -100,6 +102,13 @@ public class Main {
                         } catch (Exception e) {
                             System.out.println("Opcao invalida. Por favor, escolha um personagem valido.");
                             kb.nextLine();
+                        }
+                    }
+
+                        while(!jogo.fimDeJogo()) {
+                            jogo.DistribuirCartas(Baralho, jogadoresAtivos);
+                            jogo.distribuirItens(jogo.baralhoDeItens, jogadoresAtivos);
+                            jogo.executarRodada(kb);
                         }
                     }
 

@@ -40,6 +40,22 @@ public class Atributos {
         this.resistenciaMagica += 3;
     }
 
+// Metodo especial para somar os atributos de um item aos atributos do personagem
+    public Atributos somarAtributos(Atributos bonus) {
+
+        if (bonus == null){
+            return this;
+        } else {
+            return new Atributos(
+                    this.danoDeAtaque + bonus.getDanoDeAtaque(),
+                    this.magia + bonus.getMagia(),
+                    this.vida + bonus.getVida(),
+                    this.armadura + bonus.getArmadura(),
+                    this.resistenciaMagica + bonus.getResistenciaMagica()
+            );
+        }
+    }
+
     public String toString() {
         return "--Atributos--" + "\n" + "Dano de Ataque: " + danoDeAtaque + "\n" + "Magia: " + magia + "\n" + "Vida: " + vida + "\n" + "Armadura: " + armadura + "\n" + "Resistencia Magica: " + resistenciaMagica;
     }
