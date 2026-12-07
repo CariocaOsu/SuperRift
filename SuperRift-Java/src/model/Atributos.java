@@ -35,11 +35,6 @@ public class Atributos {
         return resistenciaMagica;
     }
 
-    public void poderKruges() {
-        this.armadura += 3;
-        this.resistenciaMagica += 3;
-    }
-
 // Metodo especial para somar os atributos de um item aos atributos do personagem
     public Atributos somarAtributos(Atributos bonus) {
 
@@ -55,7 +50,7 @@ public class Atributos {
             );
         }
     }
-
+    @Override
     public String toString() {
         return "--Atributos--" + "\n" + "Dano de Ataque: " + danoDeAtaque + "\n" + "Magia: " + magia + "\n" + "Vida: " + vida + "\n" + "Armadura: " + armadura + "\n" + "Resistencia Magica: " + resistenciaMagica;
     }

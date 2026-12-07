@@ -1,13 +1,13 @@
 package model;
 
 public class Cartas{
-    private String nomeCampeao;
+    private String nomeCarta;
     private String codigoCarta;
     private String funcao;
     private Atributos atributos;
 
     public Cartas(String nomeCampeao, String codigoCarta, String funcao, Atributos atributos){
-    this.nomeCampeao = nomeCampeao;
+    this.nomeCarta = nomeCampeao;
     this.codigoCarta = codigoCarta;
     this.funcao = funcao;
     this.atributos = atributos;
@@ -25,8 +25,8 @@ public class Cartas{
         return codigoCarta;
     }
 
-    public String getNomeCampeao() {
-        return nomeCampeao;
+    public String getNomeCarta() {
+        return nomeCarta;
     }
 
     public boolean isCartaAs() { // confere se a carta eh um A que derrota o supertrunfo{
@@ -37,13 +37,13 @@ public class Cartas{
 
     // autenticacao do super trunfo
     public boolean isSuperTrunfo() {
-        return "Poro".equals(nomeCampeao)
+        return "Poro".equals(nomeCarta)
                 &&  "ST".equals(codigoCarta)
                 &&  "Super Trunfo".equals(funcao);
     }
 
     @Override
     public String toString() {
-        return "\nCampeao: " + nomeCampeao + "\n" + "Codigo: " + codigoCarta + "\n" + "Funcao: " + funcao + "\n" + atributos;
+        return "\nCampeao: " + nomeCarta + "\n" + "Codigo: " + codigoCarta + "\n" + "Atributos: "+ atributos;
     }
 }

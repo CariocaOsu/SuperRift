@@ -3,8 +3,7 @@ package model;
 import personagens.Personagem;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.Scanner;
 
 public abstract class Jogador {
     private List<Cartas> monte;
@@ -47,7 +46,7 @@ public abstract class Jogador {
         this.itens.add(item);
     }
 
-    public void adicionarCartaAoMonte(Cartas carta) {
+    public void adicionarCarta(Cartas carta) {
         this.monte.add(carta);
     }
 
@@ -59,7 +58,7 @@ public abstract class Jogador {
         return !this.itens.isEmpty(); // Verifica se o jogador possui itens.
     }
 
-    public Cartas verCartaTopo() { // Metodo para o jogador ver a sua carta do topo do baralho.
+    public Cartas CartaAtual() { // Metodo para o jogador ver a sua carta do topo do baralho.
         if (!temCartas()) { // Caso  o jogador nao possua cartas, vai retornar null.
             return null;
         } else {
@@ -68,7 +67,7 @@ public abstract class Jogador {
         }
     }
 
-    public Cartas puxarCartaDoMonte() { // Metodo para puxar a carta do topo do monte e remove-la do mesmo.
+    public Cartas tirarCartaDoMonte() { // Metodo para puxar a carta do topo do monte e remove-la do mesmo.
         if (!temCartas()) { // Caso  o jogador nao possua cartas, vai retornar null.
             return null;
         } else {
@@ -99,4 +98,21 @@ public abstract class Jogador {
         }
     }
 
+    public void colocarCartaNoTopo(Cartas carta) {
+        if (carta != null) {
+            this.monte.add(0, carta); // Insere no início da fila (topo do monte)
+        }
+    }
+
+    public void mostrarMonte(){
+        for(int i = 0; i < this.monte.size(); i++){
+            System.out.println(monte.get(i));
+        }
+    }
+
+    public abstract int escolherAtributo(java.util.Scanner kb); // Metodo abstrato para o jogador escolher o atributo que ele deseja usar na rodada.
+
+    public abstract Item escolherItem(int atributoEscolhido, java.util.Scanner kb); // Metodo abstrato para o jogador escolher o item que ele deseja usar na rodada.
+
+    public abstract Atributos usarPoderPersonagem(List<Jogador> jogadoresAtivos, Scanner kb);
 }

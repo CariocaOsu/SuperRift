@@ -45,7 +45,7 @@ public class Jogo {
 
         for (int i = 0; !baralho.isEmpty(); i++) {
             Jogador jogador = jogadores.get(i % jogadores.size());
-            jogador.adicionarCartaAoMonte(baralho.remove(0));
+            jogador.adicionarCarta(baralho.remove(0));
         }
 
     }
@@ -178,35 +178,25 @@ public class Jogo {
         Map<Jogador, Cartas> mesa = new HashMap<>();
         Map<Jogador, Atributos> atributosFinais = new HashMap<>();
 
-        System.out.println("Jogador: " + jogadorAtual.getNomeJogador() + "Carta: " + jogadorAtual.verCartaTopo());
-        System.out.println("Escolha um atributo para comparar nesta rodada\n: 1 - Dano de Ataque\n2 - Magia\n3 - Vida\n4 - Armadura\n5 - Resistencia Magica");
-        int atributoEscolhido = kb.nextInt();
+        System.out.println("Jogador: " + jogadorAtual.getNomeJogador() + "Carta: " + jogadorAtual.CartaAtual());
+
+        int atributoEscolhido = jogadorAtual.escolherAtributo(kb);
 
         for (Jogador jogador : jogadoresAtivos) {
 
-            System.out.println("Carta do jogador " + jogador.getNomeJogador() + ": " + jogador.verCartaTopo());
-            System.out.println("Atributos da carta do jogador " + jogador.verCartaTopo().getAtributos());
 
-            Cartas carta = jogador.puxarCartaDoMonte();
+            System.out.println("Carta do jogador " + jogador.getNomeJogador() + ": " + jogador.CartaAtual());
+            System.out.println("Atributos da carta do jogador " + jogador.CartaAtual().getAtributos());
+
+            Cartas carta = jogador.tirarCartaDoMonte();
             mesa.put(jogador, carta);
             Atributos attrFinal = carta.getAtributos();
 
-            jogador.verItens();
-
-            System.out.println("Deseja usar algum item? (1 - Sim, 2 - Nao)");
-            int usarItem = kb.nextInt();
-
-            if (usarItem == 1) {
-                System.out.println("Escolha o índice do item que deseja usar:");
-                int indiceItem = kb.nextInt();
-                Item itemUsado = jogador.usarItem(indiceItem);
-                if (itemUsado != null) {
-                    attrFinal = attrFinal.somarAtributos(itemUsado.getAtributos());
-                    System.out.println("Item usado: " + itemUsado.getNomeItem());
-                } else {
-                    System.out.println("Índice inválido. Nenhum item foi usado.");
-                }
+            Item ItemUsado = jogador.escolherItem(atributoEscolhido, kb);
+            if (ItemUsado != null) {
+                attrFinal = attrFinal.somarAtributos(ItemUsado.getAtributos());
             }
+
             atributosFinais.put(jogador, attrFinal);
         }
         Jogador vencedor = comparacao(mesa, atributosFinais, atributoEscolhido);
@@ -215,7 +205,7 @@ public class Jogo {
         if (vencedor != null) {
             System.out.println("O vencedor da rodada é: " + vencedor.getNomeJogador());
             for (Cartas carta : this.monte) {
-                vencedor.adicionarCartaAoMonte(carta);
+                vencedor.adicionarCarta(carta);
             }
             this.monte.clear();
         } else if (vencedor == null) {

@@ -11,9 +11,14 @@ public abstract class Personagem {
         return nome;
     }
 
-    public abstract String poderPersonagem();
+    public boolean isPoderUsado() {
+        return poderUsado;
+    }
 
-    private boolean poderUsado = false;
+    // marca o poder do personagem como usado e nao deixa mais usar durante a partida.z
+    protected void setPoderUsado(boolean poderUsado) {
+        this.poderUsado = poderUsado;
+    }
 
-    public abstract void usarPoder();
+    public abstract Atributos usarPoder(Jogador usuario, List<Jogador> jogadoresAtivos, Scanner kb);
 }
