@@ -19,7 +19,7 @@ public class Item {
 
     @Override
     public String toString() {
-        return "Item: " + nomeItem + "\n" + atributos;
+        return nomeItem + atributos;
     }
 }
 

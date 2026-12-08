@@ -11,7 +11,7 @@ public class LoboTrevoguari extends Personagem {
     private Random random = new Random();
 
     public LoboTrevoguari() {
-        super("Lobo Trevoguari");
+        super("Lobo Trevoguari", false);
     }
 
     @Override

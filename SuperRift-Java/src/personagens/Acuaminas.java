@@ -10,7 +10,7 @@ import java.util.ArrayList;
 
 public class Acuaminas extends Personagem {
     public Acuaminas() {
-        super("Acuaminas");
+        super("Acuaminas", false);
     }
 
     @Override

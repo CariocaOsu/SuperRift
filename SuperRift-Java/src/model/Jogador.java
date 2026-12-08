@@ -1,4 +1,5 @@
 package model;
+import game.Jogo;
 
 import personagens.Personagem;
 import java.util.ArrayList;
@@ -10,12 +11,18 @@ public abstract class Jogador {
     private List<Item> itens;
     private String nomeJogador;
     private Personagem personagem;
+    private int pontos = 0;
 
-    public Jogador(String nomeJogador, Personagem personagem) {
+    public Jogador(String nomeJogador, Personagem personagem, int pontos) {
         this.nomeJogador = nomeJogador;
         this.personagem = personagem;
         this.monte = new ArrayList<>();
         this.itens = new ArrayList<>();
+        this.pontos = pontos;
+    }
+
+    public int getPontos(){
+        return pontos;
     }
 
     public String getNomeJogador() {
@@ -51,18 +58,17 @@ public abstract class Jogador {
     }
 
     public boolean temCartas() {
-        return !this.monte.isEmpty(); // Verifica se o jogador possui cartas no monte.
+        return !this.monte.isEmpty();       // Verifica se o jogador possui cartas no monte.
     }
 
     public boolean temItens() {
-        return !this.itens.isEmpty(); // Verifica se o jogador possui itens.
+        return !this.itens.isEmpty();       // Verifica se o jogador possui itens.
     }
 
     public Cartas CartaAtual() { // Metodo para o jogador ver a sua carta do topo do baralho.
         if (!temCartas()) { // Caso  o jogador nao possua cartas, vai retornar null.
             return null;
         } else {
-            System.out.println("Carta:"); // Exibe a carta do topo do baralho do jogador.
             return monte.get(0);
         }
     }
@@ -72,26 +78,30 @@ public abstract class Jogador {
             return null;
         } else {
             Cartas carta = monte.remove(0); // Caso o jogador tenha cartas, vai remover a carta do topo e retorna o mesmo.
-            System.out.println("Carta puxada:");
+            System.out.println("Carta puxada.");
+            System.out.println();
             return carta;
         }
     }
 
-    public void verItens() { // Metodo para o jogador ver os itens que ele possui.
-        if (itens.isEmpty()) { // Caso o jogador nao possua itens, exibe a mensagem de que ele nao possui itens.
+    // Metodo para o jogador percorrendo os itens que ele possui.
+    public void verItens() {
+        if (itens.isEmpty()) {
             System.out.println("Voce nao possui itens!");
-        } else { // E caso o jogador possua itens, exibe os nomes dos itens que ele possui percorrendo a lista de itens.
+        } else {
             System.out.println("Seus itens:");
             for (int i = 0; i < itens.size(); i++) {
-                System.out.println(i + " - " + itens.get(i));
+                System.out.println( (i +1) + " - " + itens.get(i));
             }
         }
     }
 
-    public Item usarItem(int indice) { // Metodo para o jogador usar um item que ele possui.
-        if (indice >= 0 && indice < itens.size()) { // Verifica se o índice do item que o jogador deseja usar é válido.
-            Item item = itens.get(indice);  // Pega o item da lista de itens do jogador.
-            itens.remove(item); // Remove o item da lista de itens do jogador.
+    // Metodo para o jogador usar um item que ele possui.
+    public Item usarItem(int indice){
+        indice -= 1; // ajeitando bug para escolher indice certo;
+        if (indice >= 0 && indice < itens.size()) {
+            Item item = itens.get(indice);
+            itens.remove(item);
             return item;
         } else {
             return null; // Retorna null caso o índice seja inválido.
@@ -105,14 +115,22 @@ public abstract class Jogador {
     }
 
     public void mostrarMonte(){
+        Jogo.tempo(3);
         for(int i = 0; i < this.monte.size(); i++){
+            System.out.println("=====");
             System.out.println(monte.get(i));
         }
     }
 
-    public abstract int escolherAtributo(java.util.Scanner kb); // Metodo abstrato para o jogador escolher o atributo que ele deseja usar na rodada.
+    public void adicionarPontos(int pontos){
+        this.pontos += pontos;
+    }
 
-    public abstract Item escolherItem(int atributoEscolhido, java.util.Scanner kb); // Metodo abstrato para o jogador escolher o item que ele deseja usar na rodada.
+    // Metodo abstrato para o jogador escolher o atributo que ele deseja usar na rodada.
+    public abstract int escolherAtributo(java.util.Scanner kb);
+
+    // Metodo abstrato para o jogador escolher o item que ele deseja usar na rodada.
+    public abstract Item escolherItem(int atributoEscolhido, java.util.Scanner kb);
 
     public abstract Atributos usarPoderPersonagem(List<Jogador> jogadoresAtivos, Scanner kb);
 }

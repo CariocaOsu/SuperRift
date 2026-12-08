@@ -52,6 +52,6 @@ public class Atributos {
     }
     @Override
     public String toString() {
-        return "--Atributos--" + "\n" + "Dano de Ataque: " + danoDeAtaque + "\n" + "Magia: " + magia + "\n" + "Vida: " + vida + "\n" + "Armadura: " + armadura + "\n" + "Resistencia Magica: " + resistenciaMagica;
+        return "\n" + "Dano de Ataque: " + danoDeAtaque + "\n" + "Magia: " + magia + "\n" + "Vida: " + vida + "\n" + "Armadura: " + armadura + "\n" + "Resistencia Magica: " + resistenciaMagica + "\n";
     }
 }

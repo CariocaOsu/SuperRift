@@ -1,10 +1,17 @@
 package personagens;
 
+import model.Atributos;
+import model.Jogador;
+import java.util.List;
+import java.util.Scanner;
+
 public abstract class Personagem {
     private String nome;
+    private Boolean poderUsado;
 
-    public Personagem(String nome) {
+    public Personagem(String nome, Boolean poderUsado) {
         this.nome = nome;
+        this.poderUsado = false;
     }
 
     public String getNomePersonagem() {
@@ -19,6 +26,8 @@ public abstract class Personagem {
     protected void setPoderUsado(boolean poderUsado) {
         this.poderUsado = poderUsado;
     }
+
+    public abstract String poderPersonagem();
 
     public abstract Atributos usarPoder(Jogador usuario, List<Jogador> jogadoresAtivos, Scanner kb);
 }

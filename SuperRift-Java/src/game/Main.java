@@ -1,15 +1,14 @@
-import game.ListaCartas;
-import game.ListaItens;
-import model.Atributos;
-import model.Cartas;
-import model.Item;
+package game;
+
 import model.Jogador;
 import model.JogadorBot;
 import model.JogadorHumano;
 import personagens.Personagem;
-import personagens.*;
+import personagens.LoboTrevoguari;
+import personagens.Grompe;
+import personagens.Acuaminas;
+import personagens.Kruges;
 
-import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -17,8 +16,6 @@ import java.util.InputMismatchException;
 
 public class Main {
     public static void main(String[] args) {
-
-        List<Personagem> personagens = List.of(new LoboTrevoguari(), new Grompe(), new Acuaminas(), new Kruges());
         Scanner kb = new Scanner(System.in);
 
         int opc = -1;
@@ -37,17 +34,17 @@ public class Main {
             }
             switch (opc) {
                 case 1:
-
                     Jogo jogo = new Jogo();
 
-                    //    for(Cartas carta : Baralho) {
-                    //        System.out.println(carta);
-                    //      Amostra todos os campeoes e seus atributos.
-                    //    }
+                    List<Personagem> personagens = new ArrayList<>(List.of(
+                            new LoboTrevoguari(),
+                            new Kruges(),
+                            new Grompe(),
+                            new Acuaminas()));
 
                     Personagem jogador1 = null;
 
-                    System.out.println("Escolha o seu personagem: \n1 - Lobo Trevoguari\n2 - Grompe\n3 - Acuaminas\n4 - Kruges\n0 - Ver poderes dos personagens.");
+                    System.out.println("Escolha o seu personagem: \n1 - Lobo Trevoguari\n2 - Kruges\n3 - Grompe\n4 - Acuaminas\n0 - Ver poderes dos personagens.");
                     System.out.println("Cada personagem possui habilidades especiais que podem ser usadas uma vez por partida.");
                     System.out.println();
 
@@ -55,63 +52,47 @@ public class Main {
                         try {
                             int escolha = kb.nextInt();
 
-                            switch (escolha) {
-
-                                case 1:
-                                    jogador1 = new LoboTrevoguari();
-                                    System.out.println("Voce escolheu: " + jogador1.getNomePersonagem());
-                                    break;
-                                case 2:
-                                    jogador1 = new Grompe();
-                                    System.out.println("Voce escolheu: " + jogador1.getNomePersonagem());
-                                    break;
-                                case 3:
-                                    jogador1 = new Acuaminas();
-                                    System.out.println("Voce escolheu: " + jogador1.getNomePersonagem());
-                                    break;
-                                case 4:
-                                    jogador1 = new Kruges();
-                                    System.out.println("Voce escolheu: " + jogador1.getNomePersonagem());
-                                    break;
-                                case 0:
+                                if(escolha >= 1 && escolha <= 4) {
+                                    jogador1 = personagens.remove(escolha - 1);
+                                    System.out.println("Personagem: " + jogador1.getNomePersonagem() + "\n");
+                                } else if (escolha == 0) {
                                     for (Personagem personagem : personagens) {
-                                        System.out.println(personagem.getNomePersonagem() + ": " + personagem.poderPersonagem());
-                                        System.out.println();
+                                        System.out.println(personagem.getNomePersonagem() + ": " + personagem.poderPersonagem() + "\n");
                                     }
-
-                                    System.out.println("\nPor favor, escolha um personagem para continuar. (1 - Lobo Trevoguari, 2 - Grompe, 3 - Acuaminas, 4 - Kruges)");
-
+                                    System.out.println("\nPor favor, escolha um personagem para continuar. (1 - Lobo Trevoguari, 2 - Kruges, 3 - Grompe, 4 - Acuamina)");
+                                } else {
+                                    System.out.println("Opcao invalida. Por favor, escolha um personagem valido.");
+                                }
+                            } catch (Exception e) {
+                                System.out.println("Opcao invalida. Por favor, escolha um personagem valido.");
+                                kb.nextLine();
                             }
-                        } catch (Exception e) {
-                            System.out.println("Opcao invalida. Por favor, escolha um personagem valido.");
-                            kb.nextLine();
+                         }
+
+                        jogo.adicionarJogador(new JogadorHumano(jogador1.getNomePersonagem(), jogador1));
+                        for(Personagem p : personagens) {
+                            jogo.adicionarJogador(new JogadorBot("Bot " + p.getNomePersonagem(), p));
                         }
-                    }
 
-                    Jogador LoboTrevoguari = new JogadorHumano("Eu", jogador1);
-                    Jogador Grompe = new JogadorBot("Bot Grompe", new Grompe());
-                    Jogador Acuaminas = new JogadorBot("Bot Acuaminas", new Acuaminas());
-                    Jogador Kruges = new JogadorBot("Bot Kruges", new Kruges());
+                        jogo.distribuirCartas();
+                        jogo.distribuirItens();
 
-                    jogo.adicionarJogador(LoboTrevoguari);
-                    jogo.adicionarJogador(Grompe);
-                    jogo.adicionarJogador(Acuaminas);
-                    jogo.adicionarJogador(Kruges);
-
-                    jogo.distribuirCartas();
-                    jogo.distribuirItens();
-
-                    while (!jogo.fimDeJogo()) {
-                        jogo.executarRodada(kb);
-                    }
+                        int rodada = 1;
+                        while (!jogo.fimDeJogo()) {
+                          System.out.println("===== RODADA: " + rodada + " =====");
+                            jogo.executarRodada(kb);
+                            rodada++;
+                        }
 
                     Jogador vencedor = jogo.getVencedor();
                     if (vencedor != null) {
-                        System.out.println("O vencedor do jogo eh " + jogo.getVencedor().getNomeJogador());
+                        System.out.println("O vencedor do jogo é: " + jogo.getVencedor().getNomeJogador());
+                    } else {
+                        System.out.println("O jogo terminou empatado!");
                     }
                     break;
-                case 2:
 
+                case 2:
                     int opcaoRegras = -1;
                     while (opcaoRegras != 0) {
 

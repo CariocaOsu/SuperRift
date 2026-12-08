@@ -44,6 +44,6 @@ public class Cartas{
 
     @Override
     public String toString() {
-        return "\nCampeao: " + nomeCarta + "\n" + "Codigo: " + codigoCarta + "\n" + "Atributos: "+ atributos;
+        return "\nCampeao: " + nomeCarta + "\n" + "Codigo: " + codigoCarta + "\n" + "\nAtributos: "+ atributos;
     }
 }

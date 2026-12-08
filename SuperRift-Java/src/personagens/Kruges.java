@@ -6,7 +6,7 @@ import java.util.Scanner;
 
 public class Kruges extends Personagem {
     public Kruges(){
-        super("Kruges");
+        super("Kruges", false);
     }
 
     @Override

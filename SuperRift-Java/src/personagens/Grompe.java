@@ -8,7 +8,7 @@ import java.util.Scanner;
 
 public class Grompe extends Personagem {
     public Grompe() {
-        super("Grompe");
+        super("Grompe", false);
     }
 
     @Override
@@ -28,6 +28,7 @@ public class Grompe extends Personagem {
             usuario.adicionarCarta(cartaTopo);
             setPoderUsado(true);
             System.out.println("Poder ativado! A carta: " + cartaTopo.getNomeCarta() + " voltou para o final da sua mao.");
+            System.out.println("Nova carta:" + cartaTopo.getNomeCarta());
             } else {
             System.out.println("Voce precisa de mais de uma carta para usar o poder.");
         }
