@@ -11,7 +11,7 @@ public class ListaCartas {
     public static List<Cartas> criarCartas() {
         List<Cartas> campeoes = new ArrayList<>();
 
-
+        // ATIRADORES
         Atributos atributosKaisa = new Atributos(84, 34, 52, 46, 28);
         Atributos atributosJinx = new Atributos(88, 18, 48, 44, 24);
         Atributos atributosXayah = new Atributos(82, 22, 54, 50, 26);

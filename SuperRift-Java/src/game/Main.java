@@ -24,6 +24,7 @@ public class Main {
 
             System.out.println("\nBem-vindo ao SuperRift!");
             System.out.println("Escolha uma opcao:\n1 - Iniciar Jogo\n2 - Regras do Jogo\n0 - Sair");
+            System.out.println();
 
             try {
                 opc = kb.nextInt();
@@ -36,23 +37,23 @@ public class Main {
                 case 1:
                     Jogo jogo = new Jogo();
 
-                    List<Personagem> personagens = new ArrayList<>(List.of(
-                            new LoboTrevoguari(),
-                            new Kruges(),
-                            new Grompe(),
-                            new Acuaminas()));
+                        List<Personagem> personagens = new ArrayList<>(List.of(
+                                new LoboTrevoguari(),
+                                new Kruges(),
+                                new Grompe(),
+                                new Acuaminas()));
 
-                    Personagem jogador1 = null;
+                        Personagem jogador1 = null;
 
-                    System.out.println("Escolha o seu personagem: \n1 - Lobo Trevoguari\n2 - Kruges\n3 - Grompe\n4 - Acuaminas\n0 - Ver poderes dos personagens.");
-                    System.out.println("Cada personagem possui habilidades especiais que podem ser usadas uma vez por partida.");
-                    System.out.println();
+                        System.out.println("Escolha o seu personagem: \n1 - Lobo Trevoguari\n2 - Kruges\n3 - Grompe\n4 - Acuaminas\n0 - Ver poderes dos personagens.");
+                        System.out.println("Cada personagem possui habilidades especiais que podem ser usadas uma vez por partida.");
+                        System.out.println();
 
-                    while (jogador1 == null) {
-                        try {
-                            int escolha = kb.nextInt();
+                        while (jogador1 == null) {
+                            try {
+                                int escolha = kb.nextInt();
 
-                                if(escolha >= 1 && escolha <= 4) {
+                                if (escolha >= 1 && escolha <= 4) {
                                     jogador1 = personagens.remove(escolha - 1);
                                     System.out.println("Personagem: " + jogador1.getNomePersonagem() + "\n");
                                 } else if (escolha == 0) {
@@ -67,10 +68,10 @@ public class Main {
                                 System.out.println("Opcao invalida. Por favor, escolha um personagem valido.");
                                 kb.nextLine();
                             }
-                         }
+                        }
 
                         jogo.adicionarJogador(new JogadorHumano(jogador1.getNomePersonagem(), jogador1));
-                        for(Personagem p : personagens) {
+                        for (Personagem p : personagens) {
                             jogo.adicionarJogador(new JogadorBot("Bot " + p.getNomePersonagem(), p));
                         }
 
@@ -79,18 +80,18 @@ public class Main {
 
                         int rodada = 1;
                         while (!jogo.fimDeJogo()) {
-                          System.out.println("===== RODADA: " + rodada + " =====");
+                            System.out.println("===== RODADA: " + rodada + " =====");
                             jogo.executarRodada(kb);
                             rodada++;
                         }
 
-                    Jogador vencedor = jogo.getVencedor();
-                    if (vencedor != null) {
-                        System.out.println("O vencedor do jogo é: " + jogo.getVencedor().getNomeJogador());
-                    } else {
-                        System.out.println("O jogo terminou empatado!");
-                    }
-                    break;
+                        Jogador vencedor = jogo.getVencedor();
+                        if (vencedor != null) {
+                            System.out.println("O vencedor do jogo é: " + jogo.getVencedor().getNomeJogador());
+                        } else {
+                            System.out.println("O jogo terminou empatado!");
+                        }
+                        break;
 
                 case 2:
                     int opcaoRegras = -1;

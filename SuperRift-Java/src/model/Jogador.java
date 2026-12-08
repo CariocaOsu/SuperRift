@@ -33,14 +33,6 @@ public abstract class Jogador {
         return personagem;
     }
 
-    public void exibirMensagem() {
-        if (personagem == null) {
-            System.out.println("Nao foi possivel escolher o personagem.");
-        } else {
-            System.out.println("Personagem: " + personagem.getNomePersonagem());
-        }
-    }
-
     public int getQuantidadeCartas(){
         return this.monte.size();
     }
@@ -132,5 +124,6 @@ public abstract class Jogador {
     // Metodo abstrato para o jogador escolher o item que ele deseja usar na rodada.
     public abstract Item escolherItem(int atributoEscolhido, java.util.Scanner kb);
 
+    // Metodo abstrato para o jogador usar o poder do personagem escolhido antes do jogo comecar de fato.
     public abstract Atributos usarPoderPersonagem(List<Jogador> jogadoresAtivos, Scanner kb);
 }

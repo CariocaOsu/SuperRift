@@ -1,6 +1,7 @@
 package personagens;
 
 import model.Jogador;
+import model.JogadorHumano;
 import model.Atributos;
 import java.util.List;
 import java.util.Scanner;
@@ -26,19 +27,24 @@ public class LoboTrevoguari extends Personagem {
             return null;
         }
 
-
         List<Jogador> oponentes = new ArrayList<>();
-
         for(Jogador j : jogadoresAtivos){
             if(j != usuario) {
                 oponentes.add(j);
             }
         }
 
+        if (oponentes.isEmpty()){
+            return null;
+        }
+
         Jogador alvo = oponentes.get(random.nextInt(oponentes.size()));
 
         System.out.println("O poder do Lobo Trevoguari foi ativado! Baralho de: " + alvo.getNomeJogador());
-        alvo.mostrarMonte();
+
+        if(usuario instanceof JogadorHumano) {
+            alvo.mostrarMonte();
+        }
 
         setPoderUsado(true);
         return null;

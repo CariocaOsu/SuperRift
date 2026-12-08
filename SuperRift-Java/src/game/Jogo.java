@@ -71,10 +71,6 @@ public class Jogo {
         }
     }
 
-    public void adicionarItemAoBaralho(Item item) {
-        this.baralhoDeItens.add(item);
-    }
-
     public Jogador getJogadorVez() {
         if (jogadoresAtivos.isEmpty()) {
             return null;
@@ -214,7 +210,13 @@ public class Jogo {
         System.out.println("\n=== Printando cartas da rodada: ===\n");
         for (Jogador jogador : jogadoresAtivos) {
             tempo(2);
-            System.out.println("Carta do jogador " + jogador.getNomeJogador() + ":\n" + mesa.get(jogador) + "\n================");
+            Cartas carta = mesa.get(jogador);
+            System.out.println("Carta do jogador " + jogador.getNomeJogador() + "\n");
+            System.out.println("Campeão: " + carta.getNomeCarta());
+            System.out.println("Codigo: " + carta.getCodigoCarta() + "\n");
+            System.out.println("Atributos:");
+            System.out.println(atributosFinais.get(jogador));
+            System.out.println("================");
         }
 
         List<Jogador> vencedores = comparacao(mesa, atributosFinais, attrEscolhido);
@@ -223,13 +225,16 @@ public class Jogo {
         if (vencedores.size() == 1) {
             Jogador vencedor = vencedores.get(0);
             vencedor.adicionarPontos(3);
-            System.out.println("================ O vencedor da rodada eh: " + vencedor.getNomeJogador() + " (+3 pontos) ================");
+            System.out.println("================ VENCEDOR DA RODADA: " + vencedor.getNomeJogador() + " (+3 pontos) ================");
         } else if (vencedores.size() > 1) {
-            System.out.print("================ Empate na rodada (+1 ponto para cada): ");
+            System.out.print("================ EMPATE NA RODADA (+1 ponto para cada): ");
             for (int i = 0; i < vencedores.size(); i++) {
                 Jogador empatado = vencedores.get(i);
                 empatado.adicionarPontos(1);
-                System.out.print(empatado.getNomeJogador() + (i < vencedores.size() - 1 ? ", " : ""));
+                System.out.print(empatado.getNomeJogador());
+                if (i < vencedores.size() - 1) {
+                    System.out.print(", ");
+                }
             }
             System.out.println(" ================");
         }
@@ -247,11 +252,12 @@ public class Jogo {
     }
 
     private void mostrarPlacar() {
-        System.out.println("=== Placar da Rodada ===");
+        System.out.println("=== PLACAR DA RODADA ===");
         for (Jogador jogador : jogadores) {
             System.out.println(jogador.getPersonagem().getNomePersonagem() + " - " + jogador.getPontos() + " Pontos.");
         }
         System.out.println("==================");
+        System.out.println();
     }
 
     public boolean fimDeJogo() {

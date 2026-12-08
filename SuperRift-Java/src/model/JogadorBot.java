@@ -1,3 +1,5 @@
+// CLASSE FEITA PELA IA PARA O JOGO SER JOGAVEL.
+
 package model;
 
 import personagens.Personagem;

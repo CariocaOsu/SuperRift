@@ -27,9 +27,13 @@ public class Grompe extends Personagem {
             Cartas cartaTopo = usuario.tirarCartaDoMonte();
             usuario.adicionarCarta(cartaTopo);
             setPoderUsado(true);
+
             System.out.println("Poder ativado! A carta: " + cartaTopo.getNomeCarta() + " voltou para o final da sua mao.");
-            System.out.println("Nova carta:" + cartaTopo.getNomeCarta());
-            } else {
+
+            if(usuario instanceof model.JogadorHumano) {
+                System.out.println("Nova carta:" + usuario.CartaAtual());
+            }
+        } else {
             System.out.println("Voce precisa de mais de uma carta para usar o poder.");
         }
 

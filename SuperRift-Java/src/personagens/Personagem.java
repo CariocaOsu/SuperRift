@@ -22,7 +22,7 @@ public abstract class Personagem {
         return poderUsado;
     }
 
-    // marca o poder do personagem como usado e nao deixa mais usar durante a partida.z
+    // Marca o poder do personagem como usado e nao deixa mais usar durante a partida.
     protected void setPoderUsado(boolean poderUsado) {
         this.poderUsado = poderUsado;
     }
