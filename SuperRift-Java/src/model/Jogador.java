@@ -37,10 +37,6 @@ public abstract class Jogador {
         return this.monte.size();
     }
 
-    public int getQuantidadeItens(){
-        return this.itens.size();
-    }
-
     public void adicionarItem(Item item) {
         this.itens.add(item);
     }
@@ -81,7 +77,6 @@ public abstract class Jogador {
         if (itens.isEmpty()) {
             System.out.println("Voce nao possui itens!");
         } else {
-            System.out.println("Seus itens:");
             for (int i = 0; i < itens.size(); i++) {
                 System.out.println( (i +1) + " - " + itens.get(i));
             }

@@ -13,7 +13,7 @@ public class Grompe extends Personagem {
 
     @Override
     public String poderPersonagem() {
-        return "Uma vez por partida, o Grompe pode descartar a carta do proprio monte a qualquer momento antes de equipar o item.\nA carta vai ir ao final do baralho.";
+        return "Uma vez por partida, o Grompe pode descartar a carta na mão antes de equipar o item.\nA carta vai ir ao final do baralho.";
     }
 
     @Override
@@ -29,10 +29,7 @@ public class Grompe extends Personagem {
             setPoderUsado(true);
 
             System.out.println("Poder ativado! A carta: " + cartaTopo.getNomeCarta() + " voltou para o final da sua mao.");
-
-            if(usuario instanceof model.JogadorHumano) {
-                System.out.println("Nova carta:" + usuario.CartaAtual());
-            }
+            System.out.println("Nova carta:" + usuario.CartaAtual());
         } else {
             System.out.println("Voce precisa de mais de uma carta para usar o poder.");
         }

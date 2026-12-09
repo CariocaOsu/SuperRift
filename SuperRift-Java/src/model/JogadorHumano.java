@@ -14,9 +14,22 @@ public class JogadorHumano extends Jogador {
 
     @Override
     public int escolherAtributo(Scanner kb) {
-        Jogo.tempo(3);
-        System.out.println("Escolha um atributo para comparar nesta rodada:\n1 - Dano de Ataque\n2 - Magia\n3 - Vida\n4 - Armadura\n5 - Resistencia Magica");
-        return kb.nextInt();
+        Jogo.tempo(2);
+        int attr = 0;
+        while (attr < 1 || attr > 5) {
+            System.out.println(getNomeJogador() + ", escolha um atributo para comparar nesta rodada:\n1 - Dano de Ataque\n2 - Magia\n3 - Vida\n4 - Armadura\n5 - Resistencia Magica");
+            try {
+                attr = kb.nextInt();
+                kb.nextLine();
+                if (attr < 1 || attr > 5) {
+                    System.out.println("Escolha um numero entre 1 e 5.");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Digite apenas numeros.");
+                kb.nextLine();
+            }
+        }
+        return attr;
     }
 
     @Override
@@ -24,43 +37,73 @@ public class JogadorHumano extends Jogador {
         if (!temItens()) {
             return null;
         }
-
+        System.out.println("Seus itens:");
         verItens();
-        System.out.println("Deseja usar algum item? (1 - Sim, 2 - Nao)");
-        int usar = kb.nextInt();
-        Jogo.tempo(3);
-        System.out.println();
+
+        int usar = 0;
+        while (usar != 1 && usar != 2) {
+            System.out.println("Deseja usar algum item? (1 - Sim | 2 - Nao)");
+            try {
+                usar = kb.nextInt();
+                kb.nextLine();
+                if (usar != 1 && usar != 2) {
+                    System.out.println("Opcao invalida! Digite (1 - Sim | 2 - Nao)");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Digite apenas numeros. (1 - Sim | 2 - Nao)");
+                kb.nextLine();
+            }
+        }
 
         if (usar == 1) {
-            System.out.println("Escolha o índice do item que deseja usar:");
-            int indiceItem = kb.nextInt();
-            Item itemUsado = usarItem(indiceItem);
-            if (itemUsado != null) {
-                Jogo.tempo(3);
-                System.out.println("Voce usou o item: " + itemUsado.getNomeItem());
-                System.out.println();
-                return itemUsado;
-            } else {
-                Jogo.tempo(3);
-                System.out.println("Índice inválido. Nenhum item foi usado.");
+            Item itemUsado = null;
+            while (itemUsado == null) {
+                System.out.println("Escolha o indice do item que deseja usar (0 para cancelar):");
+                try {
+                    int indiceItem = kb.nextInt();
+                    kb.nextLine();
+                    if (indiceItem == 0) {
+                        return null;
+                    }
+                    itemUsado = usarItem(indiceItem);
+                    if (itemUsado != null) {
+                        Jogo.tempo(2);
+                        System.out.println("Voce usou o item: " + itemUsado.getNomeItem());
+                        return itemUsado;
+                    } else {
+                        System.out.println("Indice invalido. Nenhum item foi usado.");
+                    }
+                } catch (InputMismatchException e) {
+                    System.out.println("Por favor, digite apenas numeros.");
+                    kb.nextLine();
+                }
             }
         }
         return null;
     }
 
     @Override
-    public Atributos usarPoderPersonagem(List<Jogador> jogadoresAtivos, Scanner kb){
-        if(getPersonagem() != null && !getPersonagem().isPoderUsado()){
-            System.out.println("Seu poder esta disponivel para uso.");
-            try {
-                System.out.println("Deseja ativar o poder na rodada? (1 - Sim | 2 - Nao)");
-            } catch (InputMismatchException e) {
-                System.out.println("Por favor, digite um indice valido");
-            }
-            int escolha = kb.nextInt();
+    public Atributos usarPoderPersonagem(List<Jogador> jogadoresAtivos, Scanner kb) {
+        if (getPersonagem() != null && !getPersonagem().isPoderUsado()) {
+            System.out.println(getNomeJogador() + ", o poder do seu personagem esta disponivel.");
 
-            if(escolha == 1){
-                Jogo.tempo(3);
+            int escolha = 0;
+            while (escolha != 1 && escolha != 2) {
+                System.out.println(" - Deseja ativar o poder na rodada? (1 - Sim | 2 - Nao)");
+                try {
+                    escolha = kb.nextInt();
+                    kb.nextLine();
+                    if (escolha != 1 && escolha != 2) {
+                        System.out.println("Opcao invalida! Por favor, digite (1 - Sim | 2 - Nao)");
+                    }
+                } catch (InputMismatchException e) {
+                    System.out.println("Por favor, digite apenas numeros (1 - Sim | 2 - Nao)");
+                    kb.nextLine();
+                }
+            }
+
+            if (escolha == 1) {
+                Jogo.tempo(2);
                 return getPersonagem().usarPoder(this, jogadoresAtivos, kb);
             }
         }

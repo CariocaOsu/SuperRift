@@ -41,12 +41,9 @@ public class LoboTrevoguari extends Personagem {
         Jogador alvo = oponentes.get(random.nextInt(oponentes.size()));
 
         System.out.println("O poder do Lobo Trevoguari foi ativado! Baralho de: " + alvo.getNomeJogador());
-
-        if(usuario instanceof JogadorHumano) {
-            alvo.mostrarMonte();
-        }
-
+        alvo.mostrarMonte();
         setPoderUsado(true);
+
         return null;
     }
 }

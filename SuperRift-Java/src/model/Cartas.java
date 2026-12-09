@@ -13,10 +13,6 @@ public class Cartas{
     this.atributos = atributos;
     }
 
-    public String getFuncao() {
-        return funcao;
-    }
-
     public Atributos getAtributos() {
         return atributos;
     }

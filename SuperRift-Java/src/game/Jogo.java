@@ -10,7 +10,6 @@ import java.util.Scanner;
 import model.Atributos;
 import model.Cartas;
 import model.Jogador;
-import model.JogadorHumano;
 import model.Item;
 
 public class Jogo {
@@ -44,7 +43,7 @@ public class Jogo {
 
         Collections.shuffle(baralho);
 
-        for (int i = 0; !baralho.isEmpty(); i++) {
+        for (int i = 0; i < jogadores.size() * 8 && !baralho.isEmpty(); i++) {
             Jogador jogador = jogadores.get(i % jogadores.size());
             jogador.adicionarCarta(baralho.remove(0));
         }
@@ -80,16 +79,32 @@ public class Jogo {
         return jogadorAtual;
     }
 
-    public void mostrarApenasAtributos(Cartas carta, int atributo) {
-        Atributos attr = carta.getAtributos();
-        System.out.println("Seu Campeao: " + carta.getNomeCarta());
+    private static String nomeAtributo(int atributo) {
         switch (atributo) {
-            case 1: System.out.println("Dano de Ataque: " + attr.getDanoDeAtaque()); break;
-            case 2: System.out.println("Magia: " + attr.getMagia()); break;
-            case 3: System.out.println("Vida: " + attr.getVida()); break;
-            case 4: System.out.println("Armadura: " + attr.getArmadura()); break;
-            case 5: System.out.println("Resistencia Magica: " + attr.getResistenciaMagica()); break;
+            case 1: return "Dano de Ataque";
+            case 2: return "Magia";
+            case 3: return "Vida";
+            case 4: return "Armadura";
+            case 5: return "Resistencia Magica";
+            default: return "Atributo desconhecido";
         }
+    }
+
+    private static int valorDoAtributo(Atributos attr, int atributo) {
+        switch (atributo) {
+            case 1: return attr.getDanoDeAtaque();
+            case 2: return attr.getMagia();
+            case 3: return attr.getVida();
+            case 4: return attr.getArmadura();
+            case 5: return attr.getResistenciaMagica();
+            default: return 0;
+        }
+    }
+
+    public void mostrarApenasAtributos(Cartas carta, Atributos attr, int atributo) {
+        System.out.println("Seu Campeao: " + carta.getNomeCarta());
+        System.out.println(nomeAtributo(atributo) + ": " + valorDoAtributo(attr, atributo));
+        System.out.println();
     }
 
     public List<Jogador> comparacao(Map<Jogador, Cartas> mesa, Map<Jogador, Atributos> atributosFinais, int atributo) {
@@ -133,15 +148,7 @@ public class Jogo {
         for (Map.Entry<Jogador, Atributos> entry : concorrentes.entrySet()) {
             Jogador jogador = entry.getKey();
             Atributos attr = entry.getValue();
-            int valorAtual = 0;
-
-            switch (atributo) {
-                case 1: valorAtual = attr.getDanoDeAtaque(); break;
-                case 2: valorAtual = attr.getMagia(); break;
-                case 3: valorAtual = attr.getVida(); break;
-                case 4: valorAtual = attr.getArmadura(); break;
-                case 5: valorAtual = attr.getResistenciaMagica(); break;
-            }
+            int valorAtual = valorDoAtributo(attr, atributo);
 
             if (valorAtual > maiorValor) {
                 maiorValor = valorAtual;
@@ -155,6 +162,24 @@ public class Jogo {
         return vencedores;
     }
 
+    private void espacamento(Scanner kb) {
+        for (Jogador j : jogadoresAtivos) {
+            System.out.println("Vez de " + j.getNomeJogador() + " - Aperte ENTER para ver sua carta e itens.");
+            kb.nextLine();
+
+            System.out.println("Sua carta:");
+            System.out.println(j.CartaAtual());
+            System.out.println("Seus itens:");
+            j.verItens();
+
+            System.out.println("\n============");
+            System.out.println("Pressione ENTER para esconder suas cartas.");
+            System.out.println("============");
+            kb.nextLine();
+            System.out.println("\n".repeat(25));
+        }
+    }
+
     public void executarRodada(Scanner kb) {
         Jogador jogadorAtual = getJogadorVez();
         if (jogadorAtual == null) {
@@ -164,29 +189,21 @@ public class Jogo {
         int attrEscolhido;
         Map<Jogador, Atributos> bonusKruges = new HashMap<>();
 
-        if (jogadorAtual instanceof JogadorHumano) {
-            System.out.println("Sua carta:\n" + jogadorAtual.CartaAtual());
-            tempo(3);
-            bonusKruges.put(jogadorAtual, jogadorAtual.usarPoderPersonagem(jogadoresAtivos, kb));
-            attrEscolhido = jogadorAtual.escolherAtributo(kb);
-        } else {
-            bonusKruges.put(jogadorAtual, jogadorAtual.usarPoderPersonagem(jogadoresAtivos, kb));
-            attrEscolhido = jogadorAtual.escolherAtributo(kb);
-            tempo(2);
+        espacamento(kb);
 
-            for (Jogador jogador : jogadoresAtivos) {
-                if (jogador instanceof JogadorHumano) {
-                    mostrarApenasAtributos(jogador.CartaAtual(), attrEscolhido);
-                    tempo(3);
-                }
-            }
-        }
+        System.out.println("Lider da rodada: " + jogadorAtual.getNomeJogador());
+        bonusKruges.put(jogadorAtual, jogadorAtual.usarPoderPersonagem(jogadoresAtivos, kb));
+        attrEscolhido = jogadorAtual.escolherAtributo(kb);
 
         Map<Jogador, Cartas> mesa = new HashMap<>();
         Map<Jogador, Atributos> atributosFinais = new HashMap<>();
 
         for (Jogador jogador : jogadoresAtivos) {
             if (jogador != jogadorAtual) {
+                System.out.println("\n".repeat(25));
+                System.out.println("Passe o teclado para " + jogador.getNomeJogador() + " e aperte ENTER...");
+                kb.nextLine();
+                System.out.println("Atributo escolhido na rodada: " + nomeAtributo(attrEscolhido) + "\n");
                 bonusKruges.put(jogador, jogador.usarPoderPersonagem(jogadoresAtivos, kb));
             }
 
@@ -207,11 +224,12 @@ public class Jogo {
             atributosFinais.put(jogador, attrFinal);
         }
 
-        System.out.println("\n=== Printando cartas da rodada: ===\n");
+        System.out.println("\n".repeat(25));
+        System.out.println("=== Printando cartas da rodada: ===\n");
         for (Jogador jogador : jogadoresAtivos) {
             tempo(2);
             Cartas carta = mesa.get(jogador);
-            System.out.println("Carta do jogador " + jogador.getNomeJogador() + "\n");
+            System.out.println("Carta do jogador(a): " + jogador.getNomeJogador() + "\n");
             System.out.println("Campeão: " + carta.getNomeCarta());
             System.out.println("Codigo: " + carta.getCodigoCarta() + "\n");
             System.out.println("Atributos:");
@@ -254,7 +272,7 @@ public class Jogo {
     private void mostrarPlacar() {
         System.out.println("=== PLACAR DA RODADA ===");
         for (Jogador jogador : jogadores) {
-            System.out.println(jogador.getPersonagem().getNomePersonagem() + " - " + jogador.getPontos() + " Pontos.");
+            System.out.println(jogador.getNomeJogador() + " - " + jogador.getPontos() + " Pontos.");
         }
         System.out.println("==================");
         System.out.println();
@@ -279,7 +297,7 @@ public class Jogo {
             }
         }
 
-        if(empatou){
+        if (empatou) {
             return null;
         } else {
             return campeao;

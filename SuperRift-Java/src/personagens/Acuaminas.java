@@ -7,6 +7,7 @@ import model.Cartas;
 import java.util.List;
 import java.util.Scanner;
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 
 public class Acuaminas extends Personagem {
     public Acuaminas() {
@@ -21,10 +22,9 @@ public class Acuaminas extends Personagem {
     @Override
     public Atributos usarPoder(Jogador usuario, List<Jogador> jogadoresAtivos, Scanner kb) {
         if (isPoderUsado()) {
-            System.out.println("O poder da Acuamina ja foi usado na partida");
+            System.out.println("O poder da Acuaminas ja foi usado na partida.");
             return null;
         }
-
 
         List<Jogador> oponentes = new ArrayList<>();
         for (Jogador j : jogadoresAtivos) {
@@ -33,57 +33,54 @@ public class Acuaminas extends Personagem {
             }
         }
 
-        System.out.println("Escolha o jogador que voce quer ver o topo da carta.");
-        for(int i = 0; i <= oponentes.size() - 1; i ++){
-            System.out.println( (i + 1) + "- " + oponentes.get(i).getNomeJogador());
-        }
-
-        // feita por IA para JogadorBot.Java nao travar no kb.nextInt();.
-        if (usuario instanceof model.JogadorBot) {
-            java.util.Random rand = new java.util.Random();
-            Jogador alvoBot = oponentes.get(rand.nextInt(oponentes.size()));
-            System.out.println(usuario.getNomeJogador() + " (Bot) espiou a carta de " + alvoBot.getNomeJogador() + ".");
-
-            if (rand.nextBoolean()) {
-                Cartas cartaDoAlvo = alvoBot.tirarCartaDoMonte();
-                Cartas cartaDaAcuamina = usuario.tirarCartaDoMonte();
-                alvoBot.colocarCartaNoTopo(cartaDaAcuamina);
-                usuario.colocarCartaNoTopo(cartaDoAlvo);
-                System.out.println(usuario.getNomeJogador() + " (Bot) trocou de carta com " + alvoBot.getNomeJogador() + "!");
-            } else {
-                System.out.println(usuario.getNomeJogador() + " (Bot) decidiu manter a propria carta.");
+        int escolha = 0;
+        while (escolha < 1 || escolha > oponentes.size()) {
+            System.out.println("Escolha o jogador que voce quer ver o topo da carta:");
+            for (int i = 0; i < oponentes.size(); i++) {
+                System.out.println((i + 1) + " - " + oponentes.get(i).getNomeJogador());
             }
-            setPoderUsado(true);
-            return null;
+            try {
+                escolha = kb.nextInt();
+                kb.nextLine();
+                if (escolha < 1 || escolha > oponentes.size()) {
+                    System.out.println("Opcao invalida! Escolha um jogador da lista.");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Digite apenas numeros.");
+                kb.nextLine();
+            }
         }
-        // fim do codigo da IA
-
-
-        int escolha = kb.nextInt();
 
         Jogador alvo = oponentes.get(escolha - 1);
+        System.out.println("Carta de " + alvo.getNomeJogador() + ": " + alvo.CartaAtual());
 
-
-        System.out.println("Carta do: " + alvo.getNomeJogador() + ": " + alvo.CartaAtual());
-
-        System.out.println("Deseja trocar? (1 - Sim | 2 - Nao");
-        int trocar = kb.nextInt();
-
-        if(trocar == 1){
-        Cartas cartaDoAlvo = alvo.tirarCartaDoMonte();
-        Cartas cartaDaAcuamina = usuario.tirarCartaDoMonte();
-
-        alvo.colocarCartaNoTopo(cartaDaAcuamina);
-        usuario.colocarCartaNoTopo(cartaDoAlvo);
-
-        setPoderUsado(true);
-
-        } else {
-            System.out.println("A Acuamina nao quis trocar a carta.");
-            setPoderUsado(true);
+        int trocar = 0;
+        while (trocar != 1 && trocar != 2) {
+            System.out.println("Deseja trocar de carta? (1 - Sim | 2 - Nao)");
+            try {
+                trocar = kb.nextInt();
+                kb.nextLine();
+                if (trocar != 1 && trocar != 2) {
+                    System.out.println("Opcao invalida! Digite 1 ou 2.");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Digite apenas numeros.");
+                kb.nextLine();
+            }
         }
 
-        return null;
+        if (trocar == 1) {
+            Cartas cartaDoAlvo = alvo.tirarCartaDoMonte();
+            Cartas cartaDaAcuamina = usuario.tirarCartaDoMonte();
 
+            alvo.colocarCartaNoTopo(cartaDaAcuamina);
+            usuario.colocarCartaNoTopo(cartaDoAlvo);
+            System.out.println("Cartas trocadas com sucesso! Sua nova carta:\n" + usuario.CartaAtual());
+        } else {
+            System.out.println("Acuaminas optou por manter a propria carta.");
+        }
+
+        setPoderUsado(true);
+        return null;
     }
 }
